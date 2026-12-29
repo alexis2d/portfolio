@@ -1,5 +1,23 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import LinkIcon from "../components/LinkIcon";
+
+const STATUSES = {
+  done: { label: "Terminé", className: "bg-emerald-200 text-emerald-900" },
+  inProgress: { label: "En cours", className: "bg-sky-200 text-sky-900" },
+  unfinished: { label: "Inachevé", className: "bg-amber-200 text-amber-900" },
+  prototype: { label: "Prototype", className: "bg-violet-200 text-violet-900" }
+};
+
+type Project = {
+  type: string;
+  date: string;
+  title: string;
+  description: string;
+  technos: string[];
+  link?: string;
+  status?: keyof typeof STATUSES;
+};
 
 export default function Projects() {
   const [activeDiv, setActiveDiv] = useState("work");
@@ -10,12 +28,12 @@ export default function Projects() {
     { label: "Projets scolaires", value: "school" }
   ];
 
-  const projects = [
+  const projects: Project[] = [
     {
       type: "work", 
       date: "2021 - Aujourd'hui",
       title: "Emile's", 
-      description: "Il s'agit de la référence des plateformes avantages pour CSE : c'est le projet de ma carrière !<br/><br/>Pendant ces 5 dernières années, j'ai évolué en même temps que l'entreprise et le projet, ce qui m'a permis d'être là où j'en suis 👌<br/><br/><hr/><br/>Avec une API en Laravel ainsi qu'un site e-commerce en PrestaShop, j'ai pu consolider mes connaissances au fil des projets (tels que, pour n'en cité que quelques un, un module personnalisé de Cross-Selling, le branchement à des API partenaires, l'ajout de moyens de paiement, etc).<br/><br/>Toutes ces expériences accompagnées de collègues compétents mon permis de devenir un réel développeur web confirmé 💪<br/><br/><hr/><br/>Cette année marque un tournant pour Emile's : une refonte totale. Qui dit refonte, dit nouvelles technologies ! React et Symfony/Sylius sont au rendez-vous, sur lesquels j'ai été formés et avec lesquels je travaille quotidiennement.", 
+      description: "Il s'agit de la référence des plateformes avantages pour CSE : c'est le projet de ma carrière !<br/><br/>Pendant ces 5 dernières années, j'ai évolué en même temps que l'entreprise et le projet, ce qui m'a permis d'être là où j'en suis 👌<br/><br/><hr/><br/>Avec une API en Laravel ainsi qu'un site e-commerce en PrestaShop, j'ai pu consolider mes connaissances au fil des projets (tels que, pour n'en cité que quelques un, un module personnalisé de Cross-Selling, le branchement à des API partenaires, l'ajout de moyens de paiement, etc).<br/><br/>Toutes ces expériences accompagnées de collègues compétents m'ont permis de devenir un réel développeur web confirmé 💪<br/><br/><hr/><br/>Cette année marque un tournant pour Emile's : une refonte totale. Qui dit refonte, dit nouvelles technologies ! React et Symfony/Sylius sont au rendez-vous, sur lesquels j'ai été formés et avec lesquels je travaille quotidiennement.", 
       technos : ["Laravel", "PrestaShop", "Sylius", "React", "AWS", "SQL"],
       link: "https://www.emiles.fr"
     },
@@ -39,14 +57,15 @@ export default function Projects() {
       type: "self", 
       date: "2025",
       title: "OIIA Cat Game", 
-      description: "C'est un projet crash test, il m'a permis d'apprendre à utiliser Unity (merci les dizaines de tutos YouTube que j'ai bouffés 👌) ainsi que d'appréhender le C#.<br/><br/>La vidéo jointe est une petite preview du projet, un plateformer 3D basé sur un meme.", 
-      technos : ["Unity", "C#"],
-      link: "https://youtu.be/Nr0Uu5MX3JE"
+      status: "prototype",
+      description: "C'est un projet crash test de platformer 3D, il m'a permis d'apprendre à utiliser Unity (merci les dizaines de tutos YouTube que j'ai bouffés 👌) ainsi que d'appréhender le C#.", 
+      technos : ["Unity", "C#"]
     },
     {
       type: "self", 
       date: "2025",
       title: "Project Azluna", 
+      status: "unfinished",
       description: "A la base un projet pour un Game Jam (Live2D Game Jam), j'ai décidé de continuer à développer ce petit visual novel après l'évènement.<br/><br/>C'était mon premier Game Jam et également mon premier projet de jeu vidéo en étant accompagné, ce qui est bien plus motivant !", 
       technos : ["Unity", "C#"],
       link: "https://github.com/alexis2d/ProjectAzluna"
@@ -55,6 +74,7 @@ export default function Projects() {
       type: "self", 
       date: "2026",
       title: "Project Portalz", 
+      status: "unfinished",
       description: "Fan du dessin animé et jeu vidéo Wakfu et fan de platformers, j'ai décidé de tenter un mix en créant un platformer 2D dont la mécanique principale est : les portails.", 
       technos : ["Unity", "C#"],
       link: "https://github.com/alexis2d/ProjectPortalz"
@@ -96,20 +116,34 @@ export default function Projects() {
         ))}
       </div>
       <div className={filteredProjects.length > 1 ? "grid sm:grid-cols-2 md:grid-cols-3 gap-6" : ""}>
-        {filteredProjects.map((project) => (
-          <Link key={project.title} to={project.link} target="_blank">
-            <div className="bg-gray-100 dark:bg-gray-900 rounded-xl p-4 shadow-md relative link">
+        {filteredProjects.map((project) => {
+          const card = (
+            <div className={`bg-gray-100 dark:bg-gray-900 rounded-xl p-4 shadow-md relative link ${project.link ? "" : "no-link"}`}>
               <p className="bg-indigo-400 dark:bg-indigo-100 text-gray-100 dark:text-indigo-800 text-sm top-0 right-0 p-3 rounded-bl-lg rounded-tr-lg absolute">{project.date}</p>
               <h3 className="text-xl text-left md:text-center font-bold">{project.title}</h3>
               <br/><hr/><br/>
               <p dangerouslySetInnerHTML={{ __html: project.description }}></p>
               <br/><hr/><br/>
-              {project.technos.map((techno, index) => (
-                <span key={project.title + " - techno " + index} className="inline-block bg-indigo-400 dark:bg-indigo-100 text-gray-100 dark:text-indigo-800 text-xs px-2 py-1 rounded-full mr-2 mb-2">{techno}</span>
-              ))}
+              <div className="flex items-end gap-2">
+                <div className="flex-1">
+                  {project.technos.map((techno, index) => (
+                    <span key={project.title + " - techno " + index} className="inline-block bg-indigo-400 dark:bg-indigo-100 text-gray-100 dark:text-indigo-800 text-xs px-2 py-1 rounded-full mr-2 mb-2">{techno}</span>
+                  ))}
+                </div>
+                {project.link && <LinkIcon url={project.link} />}
+              </div>
+              {project.status && (
+                <p className={`-mx-[1.2rem] -mb-[0.6rem] mt-2 py-1 text-sm rounded-b-[7px] ${STATUSES[project.status].className}`}>
+                  {STATUSES[project.status].label}
+                </p>
+              )}
             </div>
-          </Link>
-        ))}
+          );
+
+          return project.link
+            ? <Link key={project.title} to={project.link} target="_blank">{card}</Link>
+            : <div key={project.title}>{card}</div>;
+        })}
       </div>
       <p className="text-sm text-gray-400 ml-2 text-left">*Liste non exhaustive</p>
     </section>

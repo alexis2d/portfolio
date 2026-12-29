@@ -50,6 +50,10 @@ button, a.button, .link {
 button:hover, a.button:hover, .link:hover {
   border-color: #646cff;
 }
+.link.no-link {
+  border-color: transparent;
+  cursor: default;
+}
 button:focus,
 button:focus-visible, 
 a.button:focus, a.button:focus-visible, .selected {

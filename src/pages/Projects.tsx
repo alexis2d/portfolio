@@ -39,7 +39,7 @@ export default function Projects() {
     },
     {
       type: "self", 
-      date: "2025",
+      date: "2025 - Aujourd'hui",
       title: "Portfolio", 
       description: "Bah oui, on est dessus, mais bon...<br/><br/>En tout cas, j\'ai réalisé ce portfolio avant tout pour m\'introduire à React.", 
       technos : ["React", "TailwindCSS"],
@@ -47,28 +47,11 @@ export default function Projects() {
     },
     {
       type: "self", 
-      date: "2025",
-      title: "KHWatchFace", 
-      description: "Quand on s'achète un nouveau jouet, nous les développeurs on veut absolument avoir NOTRE version...<br/><br/>Du coup, j'ai créé ma propre watchface à l'image de ma licence de jeu vidéo préférée dès que j'ai acheté ma smartwatch.", 
-      technos : ["Android", "WatchFaceFormat", "XML"],
-      link: "https://github.com/alexis2d/KHWatchFace"
-    },
-    {
-      type: "self", 
-      date: "2025",
-      title: "OIIA Cat Game", 
-      status: "prototype",
-      description: "C'est un projet crash test de platformer 3D, il m'a permis d'apprendre à utiliser Unity (merci les dizaines de tutos YouTube que j'ai bouffés 👌) ainsi que d'appréhender le C#.", 
-      technos : ["Unity", "C#"]
-    },
-    {
-      type: "self", 
-      date: "2025",
-      title: "Project Azluna", 
-      status: "unfinished",
-      description: "A la base un projet pour un Game Jam (Live2D Game Jam), j'ai décidé de continuer à développer ce petit visual novel après l'évènement.<br/><br/>C'était mon premier Game Jam et également mon premier projet de jeu vidéo en étant accompagné, ce qui est bien plus motivant !", 
-      technos : ["Unity", "C#"],
-      link: "https://github.com/alexis2d/ProjectAzluna"
+      date: "2026",
+      title: "Foodtracker", 
+      description: "Le site qui t'aide à gérer ton alimentation au quotidien.", 
+      technos : ["React", "Symfony"],
+      link: "https://foodtracker.alexis2d.fr/"
     },
     {
       type: "self", 
@@ -81,11 +64,28 @@ export default function Projects() {
     },
     {
       type: "self", 
-      date: "2026",
-      title: "Foodtracker", 
-      description: "Le site qui t'aide à gérer ton alimentation au quotidien.", 
-      technos : ["React", "Symfony"],
-      link: "https://foodtracker.alexis2d.fr/"
+      date: "2025",
+      title: "Project Azluna", 
+      status: "unfinished",
+      description: "Projet pour mon premier Game Jam (Live2D Game Jam) et également mon premier projet de jeu vidéo en étant accompagné, ce qui est bien plus motivant !", 
+      technos : ["Unity", "C#"],
+      link: "https://github.com/alexis2d/ProjectAzluna"
+    },
+    {
+      type: "self", 
+      date: "2025",
+      title: "OIIA Cat Game", 
+      status: "prototype",
+      description: "C'est un projet crash test de platformer 3D, il m'a permis d'apprendre à utiliser Unity (merci les dizaines de tutos YouTube que j'ai bouffés 👌) ainsi que d'appréhender le C#.", 
+      technos : ["Unity", "C#"]
+    },
+    {
+      type: "self", 
+      date: "2025",
+      title: "KHWatchFace", 
+      description: "Quand on s'achète un nouveau jouet, nous les développeurs on veut absolument avoir NOTRE version...<br/><br/>Du coup, j'ai créé ma propre watchface à l'image de ma licence de jeu vidéo préférée dès que j'ai acheté ma smartwatch.", 
+      technos : ["Android", "WatchFaceFormat", "XML"],
+      link: "https://github.com/alexis2d/KHWatchFace"
     },
     {
       type: "school", 
@@ -115,28 +115,34 @@ export default function Projects() {
         </button>
         ))}
       </div>
-      <div className={filteredProjects.length > 1 ? "grid sm:grid-cols-2 md:grid-cols-3 gap-6" : ""}>
+      <div className={filteredProjects.length > 1 ? "grid sm:grid-cols-2 lg:grid-cols-3 gap-6" : ""}>
         {filteredProjects.map((project) => {
           const card = (
-            <div className={`bg-gray-100 dark:bg-gray-900 rounded-xl p-4 shadow-md relative link ${project.link ? "" : "no-link"}`}>
-              <p className="bg-indigo-400 dark:bg-indigo-100 text-gray-100 dark:text-indigo-800 text-sm top-0 right-0 p-3 rounded-bl-lg rounded-tr-lg absolute">{project.date}</p>
-              <h3 className="text-xl text-left md:text-center font-bold">{project.title}</h3>
-              <br/><hr/><br/>
-              <p dangerouslySetInnerHTML={{ __html: project.description }}></p>
-              <br/><hr/><br/>
-              <div className="flex items-end gap-2">
-                <div className="flex-1">
-                  {project.technos.map((techno, index) => (
-                    <span key={project.title + " - techno " + index} className="inline-block bg-indigo-400 dark:bg-indigo-100 text-gray-100 dark:text-indigo-800 text-xs px-2 py-1 rounded-full mr-2 mb-2">{techno}</span>
-                  ))}
+            <div className={`bg-gray-100 dark:bg-gray-900 rounded-xl p-4 shadow-md h-full flex flex-col link ${project.link ? "" : "no-link"}`}>
+              <div className="flex-1">
+                <div className="flex items-start gap-3">
+                  <h3 className="flex-1 min-w-0 text-2xl text-left font-bold text-gray-900 dark:text-white">{project.title}</h3>
+                  <p className="shrink-0 -mt-[0.6rem] -mr-[1.2rem] bg-indigo-400 dark:bg-indigo-100 text-gray-100 dark:text-indigo-800 text-sm p-3 rounded-bl-lg rounded-tr-lg">{project.date}</p>
                 </div>
-                {project.link && <LinkIcon url={project.link} />}
+                <br/><hr/><br/>
+                <p dangerouslySetInnerHTML={{ __html: project.description }}></p>
               </div>
-              {project.status && (
-                <p className={`-mx-[1.2rem] -mb-[0.6rem] mt-2 py-1 text-sm rounded-b-[7px] ${STATUSES[project.status].className}`}>
-                  {STATUSES[project.status].label}
-                </p>
-              )}
+              <div>
+                <br/><hr/><br/>
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    {project.technos.map((techno, index) => (
+                      <span key={project.title + " - techno " + index} className="inline-block bg-indigo-400 dark:bg-indigo-100 text-gray-100 dark:text-indigo-800 text-xs px-2 py-1 rounded-full mr-2 mb-2">{techno}</span>
+                    ))}
+                  </div>
+                  {project.link && <LinkIcon url={project.link} />}
+                </div>
+                {project.status && (
+                  <p className={`-mx-[1.2rem] -mb-[0.6rem] mt-2 py-1 text-sm rounded-b-[7px] ${STATUSES[project.status].className}`}>
+                    {STATUSES[project.status].label}
+                  </p>
+                )}
+              </div>
             </div>
           );
 
